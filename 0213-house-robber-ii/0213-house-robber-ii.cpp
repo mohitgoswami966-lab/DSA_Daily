@@ -1,13 +1,12 @@
 class Solution {
 private:
-    int solve(vector<int> num){
-        int n=num.size();
+    int solve(vector<int> &nums){
+        int prev1=nums[0];
         int prev2=0;
-        int prev1=num[0];
-        for(int i=1;i<n;i++){
-            int incl=prev2+num[i];
-            int excl=prev1+0;
-            int ans=max(incl,excl);
+        for(int i=1;i<nums.size();i++){
+            int inc=prev2+nums[i];
+            int exc=prev1+0;
+            int ans=max(inc,exc);
             prev2=prev1;
             prev1=ans;
         }
