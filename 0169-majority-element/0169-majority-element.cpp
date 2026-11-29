@@ -3,11 +3,11 @@ public:
     int majorityElement(vector<int>& nums) {
         int count=0;
         int element=0;
-        for(auto n:nums){
+        for(int i=0;i<nums.size();i++){
             if(count==0){
-                element=n;
+                element=nums[i];
             }
-            if(n==element) count++;
+            if(nums[i]==element) count++;
             else count--;
         }
         return element;
