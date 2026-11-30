@@ -1,41 +1,40 @@
 class Solution {
 private:
-    void merge(vector<int> &nums,int left,int mid,int right,int &ans){
+    void merge(vector<int> &nums,int l ,int r,int mid,int &ans){
         int j=mid+1;
-        for(int i=left;i<=mid;i++){
-            while(j<=right && nums[i]>(long long)2*nums[j]) j++;
-            ans+= j-(mid+1);
+        for(int i=l;i<=mid;i++){
+            while(j<=r && nums[i]>(long long)2*nums[j]) j++;
+            ans+=j-(mid+1);
         }
+        int left=l;
         j=mid+1;
-        int start=left;
-        int n=right-left+1;
-        vector<int> temp(n,0);
-        int i=0;
-        while(left<=mid && j<=right){
-            if(nums[left]<=nums[j]){
-                temp[i++]=nums[left++];
+        int k=0;
+        vector<int> output(r-l+1);
+        while(l<=mid && j<=r){
+            if(nums[l]<=nums[j]){
+                output[k++]=nums[l++];
             }
             else{
-                temp[i++]=nums[j++];
+                output[k++]=nums[j++];
             }
         }
-        while(left<=mid){
-            temp[i++]=nums[left++];
+        while(l<=mid){
+            output[k++]=nums[l++];
         }
-        while(j<=right){
-            temp[i++]=nums[j++];
+        while(j<=r){
+            output[k++]=nums[j++];
         }
-        i=0;
-        for(int j=start;j<=right;j++){
-            nums[j]=temp[i++];
+        for(int i=0;i<output.size();i++){
+            nums[left+i]=output[i];
         }
     }
-    void mergeSort(vector<int> &nums,int left,int right,int &ans){
-        if(left<right){
-        int mid=left+(right-left)/2;
-        mergeSort(nums,left,mid,ans);
-        mergeSort(nums,mid+1,right,ans);
-        merge(nums,left, mid,right,ans);}
+    void mergeSort(vector<int> &nums,int l,int r,int &ans){
+        if(l<r){
+            int mid=l+(r-l)/2;
+            mergeSort(nums,l,mid,ans);
+            mergeSort(nums,mid+1,r,ans);
+            merge(nums,l,r,mid,ans);
+        }
     }
 public:
     int reversePairs(vector<int>& nums) {
